@@ -1,0 +1,11 @@
+# Local only: self-test logs and settings backups, Workshop texts and preview materials.
+/logs/
+/backups/
+/workshop/
+/assets/
+# Built DLLs (tools/build.ps1 writes them into the game folder or -OutDirectory).
+/ModTestingTools/bin/
+/out/
+*.dll
+*.pdb
+__pycache__/

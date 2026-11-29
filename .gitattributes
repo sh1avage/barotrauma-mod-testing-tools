@@ -1,0 +1,2 @@
+# Text files are stored with LF; the build normalizes line endings, so the DLLs are the same however Git checks them out.
+* text=auto

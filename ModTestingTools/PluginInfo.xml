@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mod Testing Tools is code only: a game plugin (Barotrauma 1.15+) with a client part (the panel) and a server part
+  (the mod's console commands in multiplayer). tools/build.ps1 builds both DLLs from CSharp/ when it installs the mod;
+  they are not kept with the sources.
+
+  Windows, Linux and macOS: the DLLs refer only to platform-neutral assemblies of the game (Barotrauma, BarotraumaCore,
+  DedicatedServer, XNATypes, Farseer, System.*), which the build checks, so the same files load on every platform
+  (platforms="Any"). The paths are case-sensitive on Linux and macOS.
+
+  notsyncedinmultiplayer="true": players and servers don't need the same setting. A player with the mod can join any
+  server (the game's own commands work; the mod's own need the mod on the server), and a server with the mod accepts
+  players without it.
+-->
+<PluginInfos notsyncedinmultiplayer="true">
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Client/ModTestingToolsClient.dll" platforms="Any" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Server/ModTestingToolsServer.dll" platforms="Any" targets="Server" />
+</PluginInfos>
