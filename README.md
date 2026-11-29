@@ -247,4 +247,6 @@ only this mod, then every settings file is put back byte for byte):
 python -I tools/selftest.py
 ```
 
-Barotrauma is by FakeFish / Undertow Games; the mod contains no game files.
+## License
+
+[MIT](LICENSE). Barotrauma is by FakeFish / Undertow Games; the mod contains no game files.

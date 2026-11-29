@@ -245,4 +245,6 @@ backups/, logs/                      копии настроек и журнал
 python -I tools/selftest.py
 ```
 
-Barotrauma — FakeFish / Undertow Games; мод не содержит файлов игры.
+## Лицензия
+
+[MIT](LICENSE). Barotrauma — FakeFish / Undertow Games; мод не содержит файлов игры.
