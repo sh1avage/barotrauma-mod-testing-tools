@@ -226,8 +226,13 @@ if ($running.Count -gt 0) {
     exit 2
 }
 $installDirectory = Join-Path $GameDirectory "LocalMods\$installName"
-Copy-Item -LiteralPath (Join-Path $packageDirectory 'filelist.xml') -Destination (New-Item -ItemType Directory -Force -Path $installDirectory) -Force
-Copy-Item -LiteralPath (Join-Path $packageDirectory 'PluginInfo.xml') -Destination $installDirectory -Force
+New-Item -ItemType Directory -Force -Path $installDirectory | Out-Null
+foreach ($name in @('filelist.xml', 'PluginInfo.xml')) {
+    # Written with LF line endings, as stored in Git, so the installed (and uploaded) files are byte for byte the same
+    # however Git checked the sources out. A UTF-8 BOM, if any, is kept.
+    $text = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes((Join-Path $packageDirectory $name)))
+    [System.IO.File]::WriteAllBytes((Join-Path $installDirectory $name), [System.Text.Encoding]::UTF8.GetBytes($text.Replace("`r`n", "`n")))
+}
 # Up to v1.4.1 the DLLs lived in bin\Windows\<side>; they are platform-neutral now (bin\<side>).
 $oldBin = Join-Path $installDirectory 'bin\Windows'
 if (Test-Path -LiteralPath $oldBin) { Remove-Item -LiteralPath $oldBin -Recurse -Force; Write-Output "removed the old $oldBin" }
