@@ -1,47 +1,50 @@
-# Mod Testing Tools — панель разработчика для Barotrauma
+# Mod Testing Tools — developer panel for Barotrauma
 
-Мод для тех, кто делает и проверяет моды. По клавише (**F2**) или кнопке **DEV** у правого края экрана открывается
-панель с кнопками основных отладочных команд: свободная камера, освещение, полный ремонт подлодки, убить всех
-монстров, бессмертие, спавн предметов и существ, перезагрузка мода с диска и т. д. Не нужно помнить команды консоли
-и набирать их в F3: каждая кнопка запускает настоящую команду игры, и в подсказке видно, какую именно.
+**English** | [Русский](README.ru.md)
 
-- Игра: **Barotrauma 1.15.33.2** (Steam).
-- Windows, Linux и macOS: одни и те же DLL для всех систем (подробнее — «Linux и macOS» ниже).
-- Тип мода: DLL-плагин самой игры (с 1.15 игра грузит моды с кодом сама). **LuaCs не нужен**, Harmony не используется.
-- Две части: клиент (панель) и сервер (команды мода в мультиплеере). Мод не обязателен для совпадения списков
-  модов: с ним можно заходить на любые серверы, а на сервер с ним — без него.
+A mod for people who make and test mods. Press **F2** (or the **DEV** button at the right edge of the screen) to open a
+panel with buttons for the main debug commands: free camera, lighting, full submarine repair, kill all monsters, god
+mode, spawning items and creatures, reloading a mod from disk and more. No need to remember console commands and type
+them into F3: every button runs the game's real command, and its tooltip shows which one.
 
-## Установка
+- Game: **Barotrauma 1.15.33.2** (Steam).
+- Windows, Linux and macOS: the same DLLs for every system (see "Linux and macOS" below).
+- Mod type: a native game plugin (since 1.15 the game loads code mods itself). **No LuaCs needed**, no Harmony.
+- Two parts: client (the panel) and server (the mod's commands in multiplayer). The mod doesn't have to match between
+  players and servers: you can join any server with it, and a server with it accepts players without it.
+- The panel is in English or Russian, following the game's language.
 
-**Из Мастерской Steam:** подписаться на
+## Installation
+
+**From the Steam Workshop:** subscribe to
 [Mod Testing Tools](https://steamcommunity.com/sharedfiles/filedetails/?id=3847697533).
 
-**Из исходников** (игра должна быть закрыта; .NET SDK не нужен, нужен PowerShell 7):
+**From source** (the game must be closed; no .NET SDK needed, only PowerShell 7):
 
 ```powershell
 pwsh -File tools/build.ps1 -Deploy
 ```
 
-Скрипт собирает обе DLL и ставит мод в `<игра>\LocalMods\ModTestingTools`. Папка игры по умолчанию — стандартная
-папка Steam, другую можно задать переменной `BAROTRAUMA_DIR`. Без `-Deploy` — только проверка компиляции;
-`-OutDirectory <папка>` — собрать DLL в папку, ничего не устанавливая.
+The script builds both DLLs and installs the mod into `<game>\LocalMods\ModTestingTools`. The game folder defaults to
+the standard Steam folder; set `BAROTRAUMA_DIR` to use another one. Without `-Deploy` it only checks that the code
+compiles; `-OutDirectory <folder>` writes the DLLs to a folder without installing anything.
 
-Дальше:
+Then:
 
-1. Запустить игру → **Моды** → поставить галочку у **Mod Testing Tools** → применить.
-2. Игра покажет предупреждение, что мод содержит код (DLL). Подтвердить — это делает только сам игрок.
-   После каждой пересборки с изменённым кодом игра спросит снова.
-3. Начать раунд: песочница («Быстрый старт»), кампания, мультиплеер или тест подлодки из редактора.
-4. Нажать **F2** (или кнопку **DEV** справа).
+1. Start the game → **Mods** → tick **Mod Testing Tools** → apply.
+2. The game warns that the mod contains code (a DLL). Only the player can approve it. After every rebuild with changed
+   code the game asks again.
+3. Start a round: sandbox ("Quick Start"), campaign, multiplayer or a submarine test from the editor.
+4. Press **F2** (or the **DEV** button on the right).
 
-## Проверка: DLL из Мастерской собраны из этих исходников
+## Verifying that the Workshop DLLs are built from this source
 
-Сборка воспроизводимая: из одних и тех же исходников на любом компьютере получаются DLL, совпадающие байт в байт.
-Поэтому любой может собрать мод сам и сравнить SHA-256 со своими файлами из Мастерской.
+The build is reproducible: the same source gives byte-identical DLLs on any computer. So anyone can build the mod
+and compare the SHA-256 with their files from the Workshop.
 
-Нужны Barotrauma **1.15.33.2** для Windows (Steam) и **PowerShell 7.7.0**: компилятор C# встроен в PowerShell, и
-другая его версия может дать другие байты. Папка проекта, концы строк и лишние DLL в папке игры (например, оставшиеся
-от LuaCs) на результат не влияют.
+You need Barotrauma **1.15.33.2** for Windows (Steam) and **PowerShell 7.7.0**: the C# compiler comes with PowerShell,
+and another version of it may produce different bytes. The project folder, line endings and extra DLLs in the game
+folder (for example, ones left over from LuaCs) don't affect the result.
 
 ```powershell
 git clone https://github.com/sh1avage/barotrauma-mod-testing-tools.git ModTestingTools-src
@@ -51,196 +54,197 @@ Get-FileHash out\Client\ModTestingToolsClient.dll, out\Server\ModTestingToolsSer
 Get-FileHash "<Steam>\steamapps\workshop\content\602960\3847697533\bin\Client\ModTestingToolsClient.dll", "<Steam>\steamapps\workshop\content\602960\3847697533\bin\Server\ModTestingToolsServer.dll"
 ```
 
-SHA-256 версии 1.5.1:
+SHA-256 of version 1.5.1:
 
-| Файл | SHA-256 |
+| File | SHA-256 |
 |---|---|
 | `bin/Client/ModTestingToolsClient.dll` | `a57c39ee83121f69da6f43ae4047c17e733d6190479d69de8f4f7c9f169bca38` |
 | `bin/Server/ModTestingToolsServer.dll` | `a2b3e6965bec7b3f6a3c29b703bb02f20c8a026b880fcdf39cc81a224ac9c151` |
 
-Мод сам не обращается к сети: команды уходят на сервер по обычному соединению игры, как из консоли F3. Он не
-запускает программы и не пишет файлы, настройки сохраняет сама игра. Единственное
-исключение — журнал самопроверки: его пишет только серверная часть, и только когда её запускает `tools/selftest.py`.
-DLL можно открыть в ILSpy или dnSpy и сверить с исходниками.
+The mod doesn't access the network itself: commands go to the server over the game's normal connection, as from the
+F3 console. It doesn't start programs and doesn't write files; its settings are saved by the game. The only exception
+is the self-test log, written only by the server part and only when `tools/selftest.py` runs it. The DLLs can be
+opened in ILSpy or dnSpy and compared with the source.
 
-## Управление
+## Controls
 
-| Что | Как |
+| What | How |
 |---|---|
-| Открыть / закрыть панель | **F2**, кнопка **DEV**, команда консоли `devpanel` |
-| Сдвинуть панель | тянуть за заголовок |
-| Закрыть | **Esc** или **X** |
-| Действия «→ курсор» (телепорт, спавн, взрыв) | после кнопки щёлкнуть по месту в мире; **Shift+щелчок** — несколько раз подряд; **ПКМ / Esc** — отмена |
-| Любая команда | строка внизу панели, **Enter**; несколько команд — через `&&` |
-| Своя кнопка | вписать команду в строку и нажать **+** → кнопка появится на вкладке «Основное»; ПКМ по ней — удалить |
+| Open / close the panel | **F2**, the **DEV** button, the console command `devpanel` |
+| Move the panel | drag its title |
+| Close | **Esc** or **X** |
+| "-> cursor" actions (teleport, spawn, explosion) | after the button, click a place in the world; **Shift+click** to repeat; **right-click / Esc** to cancel |
+| Any command | the line at the bottom of the panel, **Enter**; several commands with `&&` |
+| Your own button | type a command into the line and press **+** → the button appears on the Main tab; right-click it to delete |
 
-Внизу панели — последние сообщения консоли, чтобы видеть результат команды без F3.
-У каждой кнопки-переключателя написано **ВКЛ/ВЫКЛ**.
+The bottom of the panel shows the latest console messages, so you see a command's result without opening F3.
+Every toggle button shows **ON/OFF**.
 
-### Настройки
+### Settings
 
-**Настройки → Моды → Mod Testing Tools**:
-- клавиша панели (`F2`, `F7`, `Ctrl+D`, `Shift+F1`…, пусто — без клавиши; на macOS `Ctrl` — это `Cmd`, можно
-  писать `Cmd+D`, а F-клавиши могут требовать `Fn`);
-- показывать ли кнопку DEV;
-- закрывать ли панель по Esc;
-- существо для быстрых кнопок «Существо» и «Кукла» (удобнее менять кнопкой «Выбор» на панели);
-- свои кнопки списком: `Название=команда; Название2=команда1 && команда2`.
+**Settings → Mods → Mod Testing Tools**:
+- panel hotkey (`F2`, `F7`, `Ctrl+D`, `Shift+F1`…; empty for none; on macOS `Ctrl` means `Cmd`, `Cmd+D` also works,
+  and F keys may need `Fn`);
+- whether to show the DEV button;
+- whether Esc closes the panel;
+- the creature for the quick "Creature" and "Dummy" buttons (easier to change with the "Choose" button on the panel);
+- your own buttons as a list: `Name=command; Name2=command1 && command2`.
 
-## Что на вкладках
+## Tabs
 
-**Основное** — свободная камера, освещение, LOS, отладочная отрисовка, полный ремонт, убить всех монстров,
-вылечить себя, бессмертие (себе и лодке), воскресить себя, телепорт к курсору, пауза, свои кнопки.
+**Main** — free camera, lighting, LOS, debug draw, full repair, kill all monsters, heal me, god mode (for yourself and
+the sub), revive me, teleport to the cursor, pause, your own buttons.
 
-**Подлодка** — полный ремонт; по отдельности: стены (`fixhulls`), предметы (`fixitems`), кислород (`oxygen`),
-откачать воду, потушить пожары, очистить стены, реактор на полную (`power`); неуязвимость лодки; блокировка
-движения (вся / X / Y); **скорость подлодки** (см. ниже); **создать подлодку** — пустую, без экипажа, любую из игры
-и модов (подлодки, модули станций, обломки, маяки) с кнопкой «Выбор», к курсору, только одиночная игра (так решила
-игра); телепорт лодки к курсору, в начало и конец уровня,
-стыковка к станции; рисование воды и огня; для кампании — все улучшения и +10 000 марок.
+**Sub** — full repair; separately: walls (`fixhulls`), items (`fixitems`), oxygen (`oxygen`), drain water, extinguish
+fires, clean walls, reactor at full power (`power`); invulnerable sub; movement lock (all / X / Y); **submarine
+speed** (see below); **spawn a submarine** — empty, without crew, any one from the game and mods (submarines, outpost
+modules, wrecks, beacons) with a "Choose" button, at the cursor, single player only (the game's own rule); teleport the
+sub to the cursor, to the start or end of the level, dock at the outpost; draw water and fire; for campaigns: all
+upgrades and +10,000 marks.
 
-**Персонажи** — лечение, бессмертие, воскрешение, телепорт, навыки на максимум, все таланты, опыт, убить себя,
-**моя скорость**; **создать существо** (к курсору, рядом, в лодке) с кнопкой **«Выбор»**; экипаж: лечение,
-бессмертие, ИИ вкл/выкл, убрать трупы; **куклы для тестов** (см. ниже); монстры: убить всех, ИИ вкл/выкл,
-«не видят меня», «не видят лодку», убить всех вообще (с подтверждением).
+**Characters** — heal, god mode, revive, teleport, max skills, all talents, experience, kill yourself, **my speed**;
+**spawn a creature** (at the cursor, near you, in the sub) with a **"Choose"** button; crew: heal, god mode, AI on/off,
+remove corpses; **training dummies** (see below); monsters: kill all, AI on/off, "monsters ignore me", "monsters ignore
+sub", kill everyone (with a confirmation).
 
-**Спавн** — три режима: **Предметы**, **Существа**, **Куклы**. В каждом — **весь** список (ваниль и моды), поиск по
-названию и идентификатору, **фильтр по моду** (удобно смотреть всё, что добавляет проверяемый мод), счётчик
-«Показано: N», количество. Предметы: в инвентарь, к курсору, в трюм. Существа (и люди по профессиям): к курсору,
-в лодку, снаружи, рядом, «в мой экипаж». Куклы: к курсору, в лодку, снаружи, передо мной.
-Список строится при первом открытии (с модами — пара тысяч строк, это короткая пауза один раз), дальше
-поиск и фильтр мгновенные.
+**Spawn** — three modes: **Items**, **Creatures**, **Dummies**. Each shows the **full** list (vanilla and mods), search
+by name and identifier, a **filter by mod** (handy to see everything the mod under test adds), a "Shown: N" counter and
+an amount. Items: to the inventory, to the cursor, to the sub's cargo. Creatures (and humans by job): to the cursor,
+inside the sub, outside, near you, "join my crew". Dummies: to the cursor, inside the sub, outside, in front of you.
+The list is built the first time the tab opens (with mods that is a couple of thousand rows, a short pause once);
+after that, search and filter are instant.
 
-### Создать существо
+### Spawn a creature
 
-- «Существо -> курсор» (вкладки «Основное» и «Персонажи»), «Существо рядом», «Существо в лодке».
-- Рядом кнопка **«Выбор: Ползун»** — открывает окно со **всеми существами и профессиями ванили и модов**:
-  поиск, фильтр по моду, щелчок — выделить, «Выбрать» или второй щелчок — подтвердить. Выбор запоминается.
-- Больше настроек (количество, «в мой экипаж»): вкладка «Спавн» → «Существа».
+- "Creature -> cursor" (Main and Characters tabs), "Creature near", "Creature in the sub".
+- Next to them, the **"Choose: Crawler"** button opens a window with **every creature and job of the game and of your
+  mods**: search, filter by mod, click to select, "Choose" or a second click to confirm. The choice is remembered.
+- More options (amount, "join my crew"): Spawn tab → Creatures.
 
-### Куклы для тестов
+### Training dummies
 
-Кукла — существо (или человек) **без ИИ, которое стоит на месте**: не двигается, не атакует, на ней удобно
-проверять оружие, урон, недуги, эффекты предметов. Убитая кукла не исчезает сама — её можно вылечить
-(«Вылечить кукол») или убрать («Убрать кукол»). В мультиплеере — если мод есть на сервере.
+A dummy is a creature (or a human) **without AI that stays in place**: it doesn't move or attack, so it's convenient
+for testing weapons, damage, afflictions and item effects. A killed dummy doesn't despawn on its own; you can heal it
+("Heal dummies") or remove it ("Remove dummies"). In multiplayer this needs the mod on the server.
 
-- Быстро: «Кукла -> курсор» на вкладках «Основное» и «Персонажи», «Кукла передо мной». Рядом кнопка
-  **«Выбор: …»** — то же окно выбора, что у существ; выбор запоминается (по умолчанию `Crawler`).
-- Любое существо или профессия с количеством: вкладка «Спавн» → **«Куклы»**.
-- «Закрепить кукол» (по умолчанию вкл): любая кукла — человек или существо, в воде или в сухом помещении — стоит на
-  месте: выстрелы, взрывы и толчки её не откидывают (конечности при этом качаются, анимация идёт). Точка закрепления
-  берётся через секунду после появления, когда тело уляжется. Выкл — ИИ всё так же нет, но куклу можно откинуть.
-  Убитая кукла отпускается и падает как обычно; вылеченная — снова закреплена.
-- «Вылечить кукол» (лечит и воскрешает), «Убрать кукол».
-- Команды консоли: `dummy [существо/профессия] [cursor/near/inside/outside]`, `healdummies`, `removedummies`,
+- Quick: "Dummy -> cursor" on the Main and Characters tabs, "Dummy in front of me". Next to them, the **"Choose: …"**
+  button opens the same picker as for creatures; the choice is remembered (`Crawler` by default).
+- Any creature or job, with an amount: Spawn tab → **Dummies**.
+- "Pin dummies" (on by default): every dummy — human or creature, in water or in a dry room — stays in place: shots,
+  explosions and pushes don't knock it back (its limbs still sway and it keeps animating). The pin point is taken a
+  second after the dummy appears, once the body has settled. Off: still no AI, but the dummy can be knocked back.
+  A killed dummy is released and falls as usual; a healed one is pinned again.
+- "Heal dummies" (heals and revives), "Remove dummies".
+- Console commands: `dummy [creature/job] [cursor/near/inside/outside]`, `healdummies`, `removedummies`,
   `pindummies [true/false]`.
 
-### Скорость персонажа и подлодки
+### Character and submarine speed
 
-Меняют **только** движение, а не скорость игры (монстры, вода, таймеры идут как обычно). В мультиплеере — если
-мод есть на сервере; скорость каждого игрока своя.
-Ползунок по логарифмической шкале (1x посередине удобно ловится), отпустил — применилось; **x1** — сброс;
-под ползунками — кнопки-пресеты.
+These change **only** movement, not the game speed (monsters, water and timers run as usual). In multiplayer they
+need the mod on the server; every player has their own speed.
+The slider is logarithmic (1x in the middle is easy to hit) and applies when released; **x1** resets; preset buttons
+are under the sliders.
 
-- **Моя скорость** («Основное» и «Персонажи»): от **0.1x до 20x** — ходьба, бег, плавание и подъём/спуск по
-  лестницам вашего персонажа (действует на того, кем вы управляете). На лестнице обычный и быстрый (с бегом) подъём
-  остаются как в игре, только во столько-то раз быстрее; у верхнего конца лестницы и у пола ускорение не толкает
-  дальше. Закрытый люк останавливает так же, как без ускорения. На очень больших скоростях можно проскочить сквозь
-  тонкую стену. Консоль: `myspeed 5`, `myspeed` — сброс.
-- **Скорость подлодки** («Подлодка»): **по горизонтали** и **по вертикали** отдельно, от **0.25x до 20x** — и
-  разгон, и максимальная скорость. Пресеты меняют оба направления сразу. На больших скоростях удары о скалы очень
-  сильные — включите «Неуязвимую лодку». Автопилот глубины на сильно изменённой вертикали может раскачиваться.
-  Консоль: `subspeed 5` (оба), `subspeed 5 2` (горизонталь, вертикаль), `subspeed` — сброс.
-- Галочка **«Насосы тоже (вертикальная скорость)»**: все насосы подлодки (балластные и остальные) откачивают и
-  накачивают воду во столько же раз быстрее, какова вертикальная скорость. По умолчанию выключена.
-  Консоль: `subspeedpumps true/false`.
-- Значения держатся до конца сеанса игры (переходят и в следующий раунд). Одиночная игра и сервер — отдельно:
-  при заходе на сервер панель показывает значения сервера.
+- **My speed** (Main and Characters): **0.1x to 20x** — walking, running, swimming and climbing ladders up and down,
+  for your character (the one you control). On ladders, normal and fast (running) climbing stay as in the game, just
+  that many times faster; at the top of a ladder and at the floor the boost doesn't push further. A closed hatch stops
+  you the same way as without the boost. At very high speeds you can slip through a thin wall. Console: `myspeed 5`,
+  `myspeed` to reset.
+- **Submarine speed** (Sub): **horizontal** and **vertical** separately, **0.25x to 20x** — both acceleration and top
+  speed. Presets change both directions at once. At high speeds hitting rocks is very hard: turn on "Sub god mode".
+  The depth autopilot may oscillate when the vertical speed is changed a lot. Console: `subspeed 5` (both),
+  `subspeed 5 2` (horizontal, vertical), `subspeed` to reset.
+- The **"Pumps too (vertical speed)"** checkbox: all the sub's pumps (ballast and others) pump water in and out that
+  many times faster, matching the vertical speed. Off by default. Console: `subspeedpumps true/false`.
+- The values last until the end of the game session (they carry over into the next round). Single player and the
+  server are separate: when you join a server, the panel shows the server's values.
 
-**Отладка** — debug draw, режим разработчика, отладка проводки, цели ИИ, отладка ИИ и LOS; в «Интерфейс и камера»:
-свободная камера, освещение, скрыть интерфейс (для скриншотов, F2 возвращает), верхний интерфейс, подсветка предметов, имена, камера за лодкой; FPS и
-статистика; менеджер событий, пропустить паузу событий, **запустить любое событие** (кнопка «Выбор»: все события игры
-и модов — сценарии, волны монстров, артефакты, неисправности, предатели — с поиском и фильтром по моду); **перезагрузить спрайты своего персонажа**, взрыв у курсора,
-открыть консоль F3; **перезагрузить любой включённый мод с диска** (кнопка на каждый мод).
+**Debug** — debug draw, dev mode, wiring debug, AI targets, AI and LOS debug; in "HUD and camera": free camera,
+lighting, hide HUD (for screenshots; F2 brings it back), upper HUD, item highlights, names, camera following the sub;
+FPS and statistics; event manager, skip event cooldown, **trigger any event** ("Choose" button: every event of the game
+and mods — scripted events, monster waves, artifacts, malfunctions, traitors — with search and a filter by mod);
+**reload my sprites**, explosion at the cursor, open the F3 console; **reload any enabled mod from disk** (a button per
+mod).
 
-## Что важно знать
+## Good to know
 
-- **Читы.** Большинство команд игра считает читами. При первом таком нажатии панель спросит, включить ли читы:
-  это отключает достижения Steam до конца сеанса, а кампания запоминает, что читы были. В тесте подлодки из
-  редактора читы не нужны. Состояние видно в заголовке панели («читы: вкл/выкл»).
-- **Мультиплеер.** Все кнопки отправляют команды на сервер (как консоль F3), и сервер выполняет их для вас.
-  - Команды самой игры (ремонт стен, убить монстров, бессмертие, спавн…) работают на любом сервере, где у вас
-    есть права на них.
-  - Команды мода (куклы, скорость, насосы, вода, огонь, полный ремонт) — только если **мод включён и на сервере**.
-    Если вы хостите из игры, сервер берёт ваши моды — всё работает сразу. В заголовке панели видно:
-    «сервер: мод есть / без мода / нет прав»; без мода кнопки мода неактивны.
-  - Права: хост может всё. Другим игрокам хост выдаёт права на нужные команды: `givecommandperm` (или «все
-    команды» в окне прав игрока). Читы включаются командой `enablecheats` (панель спросит сама).
-  - Моды с кодом игра не раздаёт при подключении: чтобы играть с другими через выделенный сервер, мод должен
-    стоять на сервере (а игрокам — по желанию, для панели). Для чужих людей удобнее Workshop.
-  - Скорость своего персонажа считает сервер, а ваш клиент повторяет её для предсказания движения; при
-    поправках от сервера возможны небольшие рывки. Перезагрузка модов с диска в мультиплеере запрещена игрой.
-  - Переключатели, чьё состояние живёт на сервере (бессмертие, неуязвимая лодка, ИИ экипажа и монстров, «монстры не
-    видят меня / лодку», блокировки движения, менеджер событий), показывают состояние сервера: панель спрашивает его
-    после каждой команды. На сервере без мода узнать его нельзя — там вместо ВКЛ/ВЫКЛ стоит «?».
-- **Перезагрузка мода** перечитывает его XML и текстуры, но уже созданные на уровне объекты могут держать старые
-  данные — при странностях перезапустите раунд. Моды с DLL в этом списке не показываются.
-- **«Скрыть интерфейс»** прячет и панель; F2 возвращает интерфейс и открывает панель.
-- Панель работает только в раунде (не в меню и не в самих редакторах).
+- **Cheats.** The game treats most commands as cheats. The first time you press one, the panel asks whether to enable
+  cheats: that disables Steam achievements until the end of the session, and a campaign remembers that cheats were
+  used. In the editor's submarine test no cheats are needed. The panel title shows the state ("cheats: on/off").
+- **Multiplayer.** All buttons send commands to the server (like the F3 console), and the server runs them for you.
+  - The game's own commands (fix walls, kill monsters, god mode, spawn…) work on any server where you have permission
+    for them.
+  - The mod's commands (dummies, speed, pumps, water, fire, full repair) work only if **the mod is enabled on the server
+    too**. If you host from the game, the server uses your mods, so everything works right away. The panel title shows
+    "server: mod ok / no mod / no rights"; without the mod, the mod's buttons are disabled.
+  - Permissions: the host can do everything. The host gives other players the commands they need with
+    `givecommandperm` (or "all commands" in the player's permissions window). Cheats are enabled with `enablecheats`
+    (the panel asks by itself).
+  - The game doesn't hand out code mods when players connect: to play with others on a dedicated server, the mod must
+    be installed on the server (and, optionally, by players who want the panel). The Workshop is the easy way to share
+    it.
+  - The server computes your character's speed and your client repeats it to predict movement; corrections from the
+    server can cause small jerks. Reloading mods from disk is not allowed by the game in multiplayer.
+  - Toggles whose state lives on the server (god mode, invulnerable sub, crew and monster AI, "monsters ignore me /
+    sub", movement locks, event manager) show the server's state: the panel asks for it after every command. On a server
+    without the mod it can't be known, so those toggles show "?" instead of ON/OFF.
+- **Reloading a mod** rereads its XML and textures, but objects already in the level may keep the old data — restart
+  the round if something looks odd. Mods with DLLs aren't listed there.
+- **"Hide HUD"** hides the panel too; F2 brings the HUD back and opens the panel.
+- The panel works only in a round (not in menus and not inside the editors themselves).
 
-## Linux и macOS
+## Linux and macOS
 
-Мод ставится и включается так же, как на Windows (Мастерская или `LocalMods`). В `PluginInfo.xml` стоит
-`platforms="Any"`: обе DLL ссылаются только на общие для всех систем сборки игры (Barotrauma, BarotraumaCore,
-DedicatedServer, XNATypes, Farseer, System.*). Единственное, что в игре зависит от системы, — перечисление клавиш
-MonoGame (в отдельной сборке у каждой системы); мод находит его через отражение. Сборка (`tools/build.ps1`)
-проверяет ссылки и не соберёт DLL, привязанную к одной системе.
+The mod is installed and enabled the same way as on Windows (Workshop or `LocalMods`). `PluginInfo.xml` says
+`platforms="Any"`: both DLLs refer only to game assemblies that are the same on every system (Barotrauma,
+BarotraumaCore, DedicatedServer, XNATypes, Farseer, System.*). The only system-specific thing the mod needs is
+MonoGame's key enum (each system has its own MonoGame assembly); the mod finds it by reflection. The build
+(`tools/build.ps1`) checks the references and refuses to build a DLL tied to one system.
 
-Проверено на Windows (самопроверка сервера, компиляция клиента). На самих Linux и macOS мод не запускали: всё, что
-он использует из игры, сверено с исходниками 1.15.33.2 — среди блоков `#if WINDOWS/LINUX/OSX` нет ни одного
-объявления, на которое он ссылается. Если на Linux или macOS что-то не работает, пришлите `crashreport.log` или
-сообщения консоли (F3).
+Tested on Windows (server self-test, client build). The mod hasn't been run on Linux or macOS yet: everything it uses
+from the game was checked against the 1.15.33.2 source, and none of it is declared inside `#if WINDOWS/LINUX/OSX`
+blocks. If something doesn't work on Linux or macOS, please send `crashreport.log` or the F3 console messages.
 
-## Устройство
+## Layout
 
 ```
-ModTestingTools/                     пакет мода (как ставится в LocalMods)
-  filelist.xml                       описание пакета
-  PluginInfo.xml                     какие DLL грузить (клиент и сервер, все системы)
-  bin/Client, bin/Server             собранные DLL (их кладёт build.ps1 при установке; в исходниках их нет)
-  CSharp/Shared/                     общее для клиента и сервера
-    ModCommands.cs                   команды мода (dummy, myspeed, subspeed, fullrepair, mttstate…)
-    CommandContext.cs                кто вызвал команду, куда отвечать
-    Dummies.cs                       куклы для тестов
-    SpeedControls.cs                 скорость персонажа и подлодки, насосы
-    WorldActions.cs                  вода, огонь, полный ремонт
-    Loc.cs                           тексты на английском и русском (по языку игры)
-    PluginAccess.cs                  доступ к закрытым членам игры (официальный способ)
-  CSharp/Client/                     панель
-    ModTestingToolsPlugin.cs         точка входа клиента: хуки игры, команда devpanel
-    DevPanel.cs, DevPanel.Spawn.cs   окно, вкладки, кнопки, вкладка «Спавн», окно выбора существа
-    DevCommands.cs                   запуск команд, запрос читов, воскрешение
-    ServerBridge.cs                  есть ли мод на сервере, значения сервера
-    PanelSettings.cs                 настройки (клавиша, кнопка DEV, свои кнопки, существа)
-    ConsoleFeed.cs                   копия сообщений консоли для лога панели
+ModTestingTools/                     the mod package (as installed into LocalMods)
+  filelist.xml                       package description
+  PluginInfo.xml                     which DLLs to load (client and server, every system)
+  bin/Client, bin/Server             built DLLs (build.ps1 puts them there when installing; not in the source)
+  CSharp/Shared/                     shared by client and server
+    ModCommands.cs                   the mod's commands (dummy, myspeed, subspeed, fullrepair, mttstate…)
+    CommandContext.cs                who ran a command, where to answer
+    Dummies.cs                       training dummies
+    SpeedControls.cs                 character and submarine speed, pumps
+    WorldActions.cs                  water, fire, full repair
+    Loc.cs                           English and Russian texts (by the game's language)
+    PluginAccess.cs                  access to the game's non-public members (the official way)
+  CSharp/Client/                     the panel
+    ModTestingToolsPlugin.cs         client entry point: game hooks, the devpanel command
+    DevPanel.cs, DevPanel.Spawn.cs   window, tabs, buttons, the Spawn tab, the creature picker
+    DevCommands.cs                   running commands, the cheats prompt, revive
+    ServerBridge.cs                  whether the server has the mod, the server's values
+    PanelSettings.cs                 settings (hotkey, DEV button, your buttons, creatures)
+    ConsoleFeed.cs                   copy of console messages for the panel's log
   CSharp/Server/
-    ServerPlugin.cs                  точка входа сервера: команды мода, обновление каждый кадр
-    SelfTest.cs                      самопроверка (только по запросу tools/selftest.py)
-tools/build.ps1                      сборка обеих DLL без .NET SDK, проверка ссылок и установка
-tools/selftest.py                    самопроверка на закрытом выделенном сервере
-backups/, logs/                      копии настроек и журналы самопроверок (создаёт selftest.py; в git не входят)
+    ServerPlugin.cs                  server entry point: the mod's commands, per-frame update
+    SelfTest.cs                      self-test (only when tools/selftest.py asks for it)
+tools/build.ps1                      builds both DLLs without the .NET SDK, checks references, installs
+tools/selftest.py                    self-test on a private dedicated server
+backups/, logs/                      settings backups and self-test logs (made by selftest.py; not in git)
 ```
 
-Все кнопки вызывают `DebugConsole.ExecuteCommand` — те же команды, что в F3: команды игры и команды мода
+Every button calls `DebugConsole.ExecuteCommand` — the same commands as in F3: the game's commands and the mod's
 (`dummy`, `healdummies`, `removedummies`, `pindummies`, `myspeed`, `subspeed`, `subspeedpumps`, `drainwater`,
-`extinguishfires`, `fullrepair`, `mttstate`). В одиночной игре они выполняются у вас, в мультиплеере игра
-пересылает их серверу, а серверная часть мода выполняет их для того игрока, кто их прислал.
+`extinguishfires`, `fullrepair`, `mttstate`). In single player they run on your side; in multiplayer the game sends
+them to the server, and the mod's server part runs them for the player who sent them.
 
-Самопроверка серверной части (игра должна быть закрыта; на пару минут список модов в `config_player.xml`
-заменяется только этим модом, потом все файлы настроек возвращаются байт в байт):
+Server self-test (the game must be closed; for a couple of minutes the mod list in `config_player.xml` is replaced with
+only this mod, then every settings file is put back byte for byte):
 
 ```powershell
 python -I tools/selftest.py
 ```
 
-Barotrauma — FakeFish / Undertow Games; мод не содержит файлов игры.
+Barotrauma is by FakeFish / Undertow Games; the mod contains no game files.
